@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgentSRS: AI SRS Document Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              'brand-violet': {
+                DEFAULT: '#7C3AED',
+                '50': '#F5F3FF',
+                '100': '#EDE9FE',
+                '200': '#DDD6FE',
+                '300': '#C4B5FD',
+                '400': '#A78BFA',
+                '500': '#8B5CF6',
+                '600': '#7C3AED',
+                '700': '#6D28D9',
+                '800': '#5B21B6',
+                '900': '#4C1D95',
+              },
+               'brand-pink': {
+                DEFAULT: '#EC4899',
+                '500': '#EC4899',
+              }
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.5s ease-in-out',
+              'slide-in-up': 'slideInUp 0.5s ease-in-out',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: 0 },
+                '100%': { opacity: 1 },
+              },
+              slideInUp: {
+                '0%': { transform: 'translateY(20px)', opacity: 0 },
+                '100%': { transform: 'translateY(0)', opacity: 1 },
+              },
+            },
+          },
+        },
+      }
+    </script>
+    <style>
+      .print-only {
+        display: none;
+      }
+
+      @media print {
+        @page {
+          size: A4;
+          margin: 1.5cm;
+        }
+
+        .screen-only {
+          display: none !important;
+        }
+        .print-only {
+          display: block !important;
+        }
+
+        body {
+          background-color: #fff !important;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        
+        /* Reset core layout for printing */
+        .main-layout, main {
+            display: block !important;
+            width: 100% !important;
+            height: auto !important;
+            overflow: visible !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+
+        #srs-document-printable {
+          position: static !important;
+          display: block !important;
+          width: auto !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          box-shadow: none !important;
+          color: #000 !important;
+          font-family: 'Times New Roman', Times, serif;
+          background: transparent !important;
+        }
+
+        #srs-document-printable * {
+          color: #000 !important;
+          background-color: transparent !important;
+          box-shadow: none !important;
+        }
+        
+        .srs-print-header {
+          column-span: all;
+          text-align: center;
+          margin-bottom: 1.5cm;
+        }
+
+        .srs-print-header h1 {
+          font-size: 22pt;
+          font-weight: bold;
+          margin-bottom: 4px;
+        }
+
+        .srs-print-header p {
+          font-size: 11pt;
+        }
+
+        .srs-print-body {
+          column-count: 2;
+          column-gap: 1.25cm;
+        }
+        
+        .srs-print-section {
+          break-inside: avoid;
+          margin-bottom: 1cm;
+        }
+
+        .srs-print-section > h2 {
+          font-size: 14pt;
+          font-weight: bold;
+          text-transform: uppercase;
+          margin-bottom: 0.5cm;
+          padding-bottom: 2px;
+          border-bottom: 1px solid #000;
+        }
+        
+        .srs-print-section h3 {
+          font-size: 12pt;
+          font-weight: bold;
+          margin-top: 0.75cm;
+          margin-bottom: 0.25cm;
+        }
+        
+        .srs-print-section p, .srs-print-section li {
+          font-size: 10pt;
+          line-height: 1.4;
+          text-align: justify;
+        }
+
+        .srs-print-section ul {
+          list-style-type: disc;
+          padding-left: 1.5em;
+        }
+        
+        .srs-print-card {
+           break-inside: avoid;
+           margin-bottom: 0.5cm;
+           padding: 0.5cm;
+           border: 1px solid #ccc !important;
+        }
+
+        .srs-user-story {
+          font-style: italic;
+          margin-bottom: 0.5em;
+        }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.19.0",
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react": "https://aistudiocdn.com/react@^19.1.1"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-slate-50 dark:bg-slate-900 transition-colors duration-300">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

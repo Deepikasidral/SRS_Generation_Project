@@ -1,0 +1,5 @@
+{
+  "name": "AgentSRS: AI SRS Document Generator",
+  "description": "An AI-powered tool for automatically generating Software Requirements Specification (SRS) documents. Features distinct views for managers to input project scope and for developers to review technical specifications.",
+  "requestFramePermissions": []
+}
