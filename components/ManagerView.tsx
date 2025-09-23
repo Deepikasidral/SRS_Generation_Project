@@ -12,38 +12,31 @@ export const ManagerView: React.FC<ManagerViewProps> = ({ onGenerate, error }) =
   const [uploadedAudio, setUploadedAudio] = useState<File | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!description && !uploadedFile && !uploadedAudio) return;
+  const handleSubmit = async (event: React.FormEvent) => {
+  event.preventDefault();
+  setIsSubmitting(true);
 
-    setIsSubmitting(true);
+  try {
+    const response = await fetch('http://localhost:3000/api/generate-srs', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ description }),
+    });
 
-    const formData = new FormData();
-    if (description.trim()) formData.append('description', description.trim());
-    if (uploadedFile) formData.append('document', uploadedFile);
-    if (uploadedAudio) formData.append('audio', uploadedAudio);
-
-    try {
-      const res = await fetch('/api/generate-srs', {
-        method: 'POST',
-        body: formData,
-      });
-      const data = await res.json();
-
-      if (data.description) {
-        onGenerate(data.description);
-        setDescription('');
-        setUploadedFile(null);
-        setUploadedAudio(null);
-      } else {
-        console.error('No description returned from API');
-      }
-    } catch (err: any) {
-      console.error(err);
-    } finally {
-      setIsSubmitting(false);
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
     }
-  };
+
+    const text = await response.text();
+    const data = text ? JSON.parse(text) : {};
+    onGenerate(data); // <-- Notify parent with the result
+  } catch (error) {
+    console.error(error);
+    onGenerate(null); // <-- Optionally notify parent of error
+  } finally {
+    setIsSubmitting(false);
+  }
+};
 
   return (
     <div className="max-w-4xl mx-auto animate-slide-in-up h-full flex flex-col">
